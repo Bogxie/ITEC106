@@ -29,6 +29,7 @@ export const createStudents = (req, res) => {
     db.query(sql, [FIRSTNAME, LASTNAME, AGE, COURSE], (err, result) => {
         if (err){
             res.status(500).json(err);
+            return;
         }
         res.json(result);
     })
